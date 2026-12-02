@@ -83,6 +83,42 @@
       text-align: center;
     }
 
+    .donate-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 1.5rem;
+      color: #ffffff;
+      font: inherit;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .donate-card:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .donate-card h3 {
+      font-size: 1.25rem;
+    }
+
+    .wallet-address {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .copy-status {
+      min-height: 1.25em;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
     .avatar {
       width: 104px;
       height: 104px;
@@ -178,8 +214,31 @@
         align-items: center;
       }
 
+      .left-column,
       .right-column {
-        justify-content: flex-start;
+        display: contents;
+      }
+
+      .left-column > .glass-card {
+        order: 1;
+      }
+
+      .donate-card {
+        order: 2;
+        width: 100%;
+        max-width: 380px;
+      }
+
+      .left-column > .social-box {
+        order: 3;
+      }
+
+      .ascii-card {
+        order: 4;
+      }
+
+      .black-hole-card {
+        order: 5;
       }
 
       .background-video {
@@ -218,6 +277,7 @@
         <p>Age: ??? (birth date 14.08.????)</p>
         <p>Hobbies: programming, gaming, music.</p>
         <p>love fun. know python and html.</p>
+        <a href="projects.html" class="social-btn" style="margin-top: 10px;">My projects</a>
       </section>
 
       <nav class="social-box" aria-label="Social media links">
@@ -230,6 +290,12 @@
     </div>
 
     <div class="right-column">
+      <button class="glass-card donate-card" id="donate-card" type="button" aria-label="Copy donation wallet address">
+        <h3>Donate me</h3>
+        <span class="wallet-address">0x01297C04B7cf6d319c81fdbB990177a67084b749</span>
+        <span class="copy-status" id="copy-status" aria-live="polite">Tap to copy</span>
+      </button>
+
      <div class="glass-card ascii-card">
       <h3 style="text-align: center; margin-bottom: 10px;">cool card (us)</h3>
       <pre style="font-size: 1.85rem; line-height: 1.2; color: rgba(255, 255, 255, 0.82);">
@@ -247,5 +313,20 @@
     </div>
   </main>
 
+  <script>
+    const walletAddress = "0x01297C04B7cf6d319c81fdbB990177a67084b749";
+    const donateCard = document.getElementById("donate-card");
+    const copyStatus = document.getElementById("copy-status");
+
+    donateCard.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(walletAddress);
+        copyStatus.textContent = "Copied!";
+      } catch (error) {
+        copyStatus.textContent = "Could not copy address";
+        console.error("Failed to copy donation address:", error);
+      }
+    });
+  </script>
 </body>
 </html>
